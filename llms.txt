@@ -1,0 +1,23 @@
+# Hotspot Radar
+
+> Concurrent multi-source AI & tech hotspot aggregator with SQLite delta tracking, JSON rule filtering, workspace deduplication, one-command topic pack scaffolding, and lossless screenshot compositing.
+
+## When an AI Agent Should Use This Repo
+- The user wants to scrape/monitor trending AI & tech topics across multiple feeds, see only new deltas since the last run, filter out noise, avoid duplicate topics, and scaffold a content pack with verified media frames.
+
+## Run & Test
+- Smoke test & pure-ASCII audit: `python tests/test_smoke.py`
+- Scan with delta tags: `python hotspot_radar.py scan --top 25 --format md`
+- Only new topics: `python hotspot_radar.py scan --only-new --top 15 --format md`
+- Init topic pack: `python hotspot_radar.py init-pack --title "<name>" --item-id <id>`
+- Composite real assets: `python hotspot_radar.py compose --topic-dir "<dir>" --page all`
+
+## Key Modules
+- `hotspot_radar.py`: Main CLI entrypoint (`scan`, `status`, `init-pack`, `compose`, `auto-run`)
+- `config/sources.json`, `config/rules.json`, `config/auto_publish.json`: Customizable JSON configs (with `*.example.json` templates)
+- `src/fetchers.py`: Concurrent multi-source feed scrapers
+- `src/store.py`: SQLite snapshot store and `NEW` / `UP` / `SEEN` delta annotator
+- `src/filter_rank.py`: Rule-based compliance/noise rejection and viral/format scoring
+- `src/dedup.py`: Local workspace & ledger topic deduplication
+- `src/pack_builder.py` & `src/media_tools.py`: Topic folder scaffolder, `ffmpeg` keyframe extractor, Pillow lossless asset compositor
+- `skill/SKILL.md`: Portable AI Agent skill definition

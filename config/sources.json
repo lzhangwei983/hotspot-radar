@@ -1,0 +1,87 @@
+{
+  "workspace_root": "./workspace",
+  "ledger_path": "./workspace/REVIEW_LEDGER.md",
+  "mascot_ref_path": "",
+  "http_timeout_sec": 15,
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "sources": {
+    "sopilot": {
+      "enabled": true,
+      "url": "https://sopilot.net/zh/rank/tweets",
+      "max_items": 40,
+      "weight": 1.35
+    },
+    "aihot": {
+      "enabled": true,
+      "url": "https://aihot.news/",
+      "fallback_url": "https://aihot.today/",
+      "max_items": 30,
+      "weight": 1.45,
+      "skip_titles": [
+        "精选",
+        "当前热点",
+        "AI今日热榜",
+        "24/7 实时更新",
+        "全面覆盖",
+        "挖掘商机",
+        "实时更新",
+        "节省时间",
+        "您的一站式AI信息和AI商机挖掘中心"
+      ]
+    },
+    "newsnow": {
+      "enabled": true,
+      "api_base": "https://newsnow.busiyi.world/api/s?id=",
+      "boards": [
+        {
+          "id": "hackernews",
+          "label": "Hacker News",
+          "weight": 1.35,
+          "limit": 15
+        },
+        {
+          "id": "ithome",
+          "label": "IT之家",
+          "weight": 1.25,
+          "limit": 15
+        },
+        {
+          "id": "zhihu",
+          "label": "知乎热榜",
+          "weight": 1.15,
+          "limit": 15
+        },
+        {
+          "id": "bilibili-hot-search",
+          "label": "B站热搜",
+          "weight": 1.15,
+          "limit": 15
+        },
+        {
+          "id": "wallstreetcn-quick",
+          "label": "华尔街见闻",
+          "weight": 1.1,
+          "limit": 15
+        },
+        {
+          "id": "weibo",
+          "label": "微博热搜",
+          "weight": 0.9,
+          "limit": 15
+        },
+        {
+          "id": "douyin",
+          "label": "抖音热榜",
+          "weight": 0.9,
+          "limit": 15
+        },
+        {
+          "id": "toutiao",
+          "label": "今日头条",
+          "weight": 0.85,
+          "limit": 12
+        }
+      ]
+    }
+  }
+}
